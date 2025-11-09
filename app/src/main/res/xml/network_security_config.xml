@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- تنظیمات امنیتی شبکه برای حل مشکل SSL peer shut down incorrectly -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+    
+    <!-- غیرفعال کردن تأیید گواهی برای تمام دامنه‌ها (فقط برای توسعه) -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <!-- اعتماد به گواهی‌های سیستم -->
+            <certificates src="system"/>
+            <!-- اعتماد به گواهی‌های کاربر -->
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+    
+    <!-- تنظیمات پیش‌فرض برای تمام دامنه‌ها -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">example.com</domain>
+        <domain includeSubdomains="true">api.example.com</domain>
+    </domain-config>
+</network-security-config>
+
